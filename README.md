@@ -1,5 +1,9 @@
 # JustNext
 
+<a href="https://joaodiniscosta.github.io/JustNext/"><img src="docs/demo.webp" width="100%" alt="Demo of JustNext: a ticket is swiped away when its task is done, another lets one pass, a new ticket is written and torn from the machine, and the same line is used on a phone."></a>
+
+**[Open the app](https://joaodiniscosta.github.io/JustNext/)** or [watch the demo as a video](https://joaodiniscosta.github.io/JustNext/demo.mp4).
+
 A to-do app that works like a take-a-number queue. Every task gets a paper ticket, **one ticket is served at a time**, and the rest wait their turn as bands of colour.
 
 ## How it works
