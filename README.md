@@ -1,35 +1,54 @@
-# JustNext ⚡
+# JustNext
 
-JustNext is a minimalist, cloud-connected Todo Application designed to help you focus on your immediate tasks. Built with **Python**, **Streamlit**, and **Supabase**, it features a clean UI, secure authentication, and persistent cloud storage.
+A to-do app that works like a take-a-number queue. Every task gets a paper ticket, **one ticket is served at a time**, and the rest wait their turn as bands of colour.
 
-## 🚀 Features
+## How it works
 
-* **User Authentication:** Secure Sign Up and Log In powered by Supabase Auth.
-* **Cloud Data Persistence:** Tasks are securely saved in a PostgreSQL database hosted on Supabase.
-* **Minimalist Design:** Custom CSS for a clean, distraction-free interface.
-* **Task Management:** Categorize, add due dates, and complete tasks instantly.
-* **Modular Architecture:** Clean code separation into components, services, and utilities for high maintainability.
+- **One task fills the screen**, in the colour of its counter: Work, Personal, Studies or Urgent.
+- **Swipe right** and the ticket tears along its perforation: done. **Swipe left** to let one pass.
+- **Take a number** to add a task, then pull the ticket down until it rips. It hears days and urgency as you type, in English and Portuguese ("pay the rent friday", "ligar ao banco amanhã, urgente").
+- **Urgent goes first**, then what's late or due today, then by date, then in order of arrival. The app always says why a ticket is first.
+- **Tickets age.** The paper yellows day by day and gets a hole punched each time it lets one pass. After three holes, it asks if the task is still worth doing.
+- **Nothing is lost by accident.** Every step can be undone, and served tickets stay on the spike for a week.
 
-## 🛠️ Technologies Used
+Keyboard: `D` done, `P` let one pass, `N` take a number.
 
-* **Frontend:** Streamlit
-* **Backend & Auth:** Supabase
-* **Database:** PostgreSQL (via SQLAlchemy & Psycopg2)
-* **Language:** Python 3.12+
+## Running it
 
-## 📂 Project Structure
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm test         # queue rules, dates, and the database rules on a real Postgres
+npm run build    # production build in ./dist
+```
 
-```text
-JustNext/
-├── app.py                  # Main application router and entry point
-├── components/             # UI Components
-│   ├── auth_ui.py          # Login and Sign Up interfaces
-│   └── dashboard.py        # Private task management area
-├── services/               # Backend Logic
-│   └── database.py         # Database connection and SQL queries
-├── utils/                  # Utilities
-│   └── styles.py           # Custom CSS and page configuration
-├── .streamlit/             
-│   └── secrets.toml        # Local environment variables (Git ignored)
-├── requirements.txt        # Project dependencies
-└── README.md               # Project documentation
+Without any configuration you can try the app with sample tasks kept in the browser. For accounts and sync, connect Supabase:
+
+1. In the Supabase SQL editor, run [`supabase/migrations/20261224_line.sql`](supabase/migrations/20261224_line.sql). It upgrades the tables of the first version and keeps every task.
+2. Copy `.env.example` to `.env.local` and fill in the project URL and the **publishable** key.
+3. In Supabase, under Authentication, URL Configuration, add the address of the app to the redirect URLs.
+
+## Deploying
+
+Every push to `main` is tested, built and published to GitHub Pages. This needs, once:
+
+- **Settings, Pages:** source set to *GitHub Actions*.
+- **Settings, Secrets and variables, Actions, Variables:** `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY`.
+
+## Security
+
+- The browser talks to the database directly, so **row level security** is what separates accounts. The tests sign in as one user and try to read, change, plant and give away another's tasks.
+- Tasks belong to an account ID. The first version used the part of the email before the @, which two people can share.
+- The build stops if it is given a secret key, and the page ships with a content security policy.
+
+## Where things are
+
+| Path | What it holds |
+| --- | --- |
+| `src/lib/queue.js` | Who goes first, and how positions move |
+| `src/lib/paper.js`, `motion.js` | The cut of the ticket, tearing and flying |
+| `src/store/` | The line in Supabase or in the browser, with undo and rollback |
+| `src/ui/` | The counter, the ticket machine, the list, the spike and the door |
+| `supabase/migrations/` | Tables, ticket numbers and access rules |
+
+Built with React, Vite and Supabase. Type: Sofia Sans by Lettersoup, under the SIL Open Font License.
