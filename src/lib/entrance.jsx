@@ -3,17 +3,25 @@
 // The machine itself is in index.html, so it is there before the app is. For people who asked for less motion
 // nothing travels: everything fades in, in the same order.
 import { useLayoutEffect } from "react";
-import { calm } from "./motion";
+import { calm } from "./calm";
 
 const root = document.documentElement;
 const find = (name) => document.querySelector(`.printer .${name}`);
 const LOWER = 280; // how long the machine takes to come down
 let lowered = -LOWER;
 
+/** On a computer everything is here at once, and the machine would be gone before anybody saw it print. */
+function printed() {
+  const counting = document.querySelector(".slip b")?.getAnimations?.()[0];
+  if (!counting || calm() || !matchMedia("(pointer:fine)").matches) return null;
+  return new Promise((r) => { setTimeout(r, Math.max(0, 1100 - (counting.currentTime || 0))); });
+}
+
 /** The letters are here, or it has been long enough, and somebody is looking: a tab opened behind others waits. */
 export const letters = (async () => {
   const fonts = ["900 100px Tall", "600 17px Sans"].map((f) => document.fonts.load(f).catch(() => {}));
   await Promise.race([Promise.all(fonts), new Promise((r) => { setTimeout(r, 1200); })]);
+  await printed();
   if (document.visibilityState === "hidden") await new Promise((r) => { document.addEventListener("visibilitychange", r, { once: true }); });
 })();
 

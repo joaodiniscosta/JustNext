@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { dueText, daysSince, takenText } from "../lib/dates";
 import { arriving, printOut } from "../lib/entrance.jsx";
-import { calm } from "../lib/motion";
+import { calm } from "../lib/calm";
 import { cutTicket } from "../lib/paper";
 import { COUNTERS, label } from "../lib/queue";
 

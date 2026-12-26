@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { dayFromNow, daysUntil } from "../lib/dates";
 import { listen } from "../lib/listen";
-import { buzz, calm, nudge } from "../lib/motion";
+import { calm } from "../lib/calm";
+import { buzz, nudge } from "../lib/motion";
 import { cutTicket } from "../lib/paper";
 import { COUNTERS, label } from "../lib/queue";
 import Dialog from "./Dialog.jsx";

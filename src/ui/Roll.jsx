@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { dueText } from "../lib/dates";
-import { calm } from "../lib/motion";
+import { calm } from "../lib/calm";
 import { COUNTERS, label } from "../lib/queue";
 import Dialog from "./Dialog.jsx";
 import { age } from "./Ticket.jsx";

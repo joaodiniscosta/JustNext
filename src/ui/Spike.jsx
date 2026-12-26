@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { daysUntil, toIso } from "../lib/dates";
-import { calm } from "../lib/motion";
+import { calm } from "../lib/calm";
 import { label } from "../lib/queue";
 import Dialog from "./Dialog.jsx";
 

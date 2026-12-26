@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { calm } from "../lib/motion";
+import { asksCalm, calm, setCalm } from "../lib/calm";
 import { COUNTERS } from "../lib/queue";
 import Dialog from "./Dialog.jsx";
 import { servedToday } from "./Spike.jsx";
@@ -46,6 +46,7 @@ export default function Account({ cls, user, served, waiting, canJoin, onClose, 
             <button type="button" className="text" onClick={() => onReset(true)}>Reset the samples</button>
           </p>
         )}
+        {asksCalm() && <button type="button" className="text" onClick={() => setCalm(!calm())}>{calm() ? "Show all the motion" : "Less motion"}</button>}
         <button type="button" className="text" onClick={onClose}>Close</button>
       </div>
     </Dialog>

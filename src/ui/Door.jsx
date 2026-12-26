@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Opening, arriving, hangUp } from "../lib/entrance.jsx";
-import { calm } from "../lib/motion";
+import { asksCalm, calm, setCalm } from "../lib/calm";
 import Bands from "./Bands.jsx";
 import { usePlan } from "./usePlan";
 
@@ -146,7 +146,9 @@ export default function Door({ auth, recovering, onRecovered, onTry }) {
       <Opening />
       <Bands plan={plan} main={HERE} items={bands} label="Counters" />
       <main className="stage P door" style={plan.row ? { width: room, height: plan.H } : { width: plan.W, height: room }}>
-        <header className="top"><h1 className="brand">JustNext</h1><p className="motto">One task at a time.</p></header>
+        <header className="top"><h1 className="brand">JustNext</h1><p className="motto">One task at a time.</p>
+          {asksCalm() && plan.row && !plan.sideways && <button type="button" className="quiet" onClick={() => setCalm(!calm())}>{calm() ? "Show all the motion" : "Less motion"}</button>}
+        </header>
         <div className="hang">
           <div className="sign-swing" ref={sign}>
             <svg className="cords" viewBox="0 0 200 60" aria-hidden="true" preserveAspectRatio="none"><path d="M8 68 100 6l92 62" /></svg>

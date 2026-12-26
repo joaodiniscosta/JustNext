@@ -31,10 +31,8 @@
 [data-stage=in] .sign{animation:rise .6s .55s cubic-bezier(.2,1.1,.3,1) backwards}
 
 /* Less motion: nothing travels. The same things come in the same order, by fading. */
-@media(prefers-reduced-motion:reduce){
-.unit{animation:appear .4s backwards}.slip{animation:none}
-.slip b{animation-duration:49s}
-[data-stage=in] .unit,[data-stage=in][data-torn] .unit{animation:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s!important}
-[data-stage=in] .foot .big,[data-stage=in] .sign{animation-name:appear}
-dialog[open]{animation:appear .3s}
-}
+[data-calm] .unit{animation:appear .4s backwards}[data-calm] .slip{animation:none}
+[data-calm] .slip b{animation-duration:49s}
+[data-calm][data-stage=in] .unit,[data-calm][data-stage=in][data-torn] .unit{animation:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s!important}
+[data-calm][data-stage=in] .foot .big,[data-calm][data-stage=in] .sign{animation-name:appear}
+[data-calm] dialog[open]{animation:appear .3s}

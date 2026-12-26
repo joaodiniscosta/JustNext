@@ -278,4 +278,4 @@ ol+.flag{margin-block:22px 14px}
 @media(max-height:700px){.face{gap:8px;padding-block:18px 10px}.cords{height:30px}}
 @media(max-width:380px){.when .pick span,.counters .pick span{font-size:14px}}
 @media(max-width:350px){.when .pick span,.counters .pick span{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+[data-calm] *,[data-calm] *::before,[data-calm] *::after{transition:none!important}

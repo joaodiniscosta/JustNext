@@ -1,6 +1,6 @@
+import { calm } from "./calm";
 import { cutTicket } from "./paper";
 
-export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const buzz = (pattern) => { try { navigator.vibrate?.(pattern); } catch { /* no haptics here */ } };
 
 function launch(node, style) {

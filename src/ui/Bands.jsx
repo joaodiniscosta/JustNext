@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { arriving, queueUp } from "../lib/entrance.jsx";
-import { calm } from "../lib/motion";
+import { calm } from "../lib/calm";
 
 const SLIDE = { duration: 620, easing: "cubic-bezier(.7,0,.16,1)" };
 
