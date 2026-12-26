@@ -98,7 +98,7 @@ export default function Door({ auth, recovering, onRecovered, onTry }) {
   const bands = useMemo(() => {
     // On tall screens the counters shrink to stripes, so the sign has the room.
     const stripe = (key, name, i) => {
-      const size = plan.row ? plan.sizes[i] : [15, 11, 8][i];
+      const size = plan.row ? plan.stripes[i] : [15, 11, 8][i];
       return { key, cls: `${key} mute`, size, ink: size * 0.84, no: plan.row ? name : null };
     };
     return [

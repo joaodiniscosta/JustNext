@@ -32,6 +32,7 @@ export default function Ticket({ task, plan, holdRef, onServe, onPass, onEdit })
     fit();
     const watch = new ResizeObserver(fit);
     watch.observe(counter);
+    watch.observe(ticket.current); // the letters can change size too
     document.fonts?.ready.then(() => ticket.current && fit());
     return () => watch.disconnect();
   }, [holdRef, holes, plan.sideways, task.text, task.number, task.c]);
@@ -116,11 +117,11 @@ export default function Ticket({ task, plan, holdRef, onServe, onPass, onEdit })
           </div>
           <div className="body">
             <h2>
-              <button type="button" className="task" style={{ "--fs": `${size}px` }} title="Rewrite this ticket" onClick={() => { if (!moved.current) onEdit(); }}>
+              <button type="button" className="task" style={{ "--fs": `${size}px`, "--fk": ((size / 37) ** 0.6).toFixed(2) }} title="Rewrite this ticket" onClick={() => { if (!moved.current) onEdit(); }}>
                 {task.text}
               </button>
             </h2>
-            <p className="due">{dueText(task.due)}</p>
+            <p className="due" style={holes ? { paddingInlineEnd: `${holes * 25 + 6}px` } : undefined}>{dueText(task.due)}</p>
           </div>
         </article>
       </div>

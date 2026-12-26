@@ -35,7 +35,7 @@ export default function Roll({ line, onClose, onCall, onEdit, onDrop }) {
           const first = t === line[0];
           return (
             <li key={t.key} className={t.c} style={{ "--age": age(t) }}>
-              <span className="n">{label(t)}</span>
+              <span className={`n${label(t).length > 4 ? " is-long" : ""}`}>{label(t)}</span>
               <div>
                 <p className="t">{t.text}</p>
                 <p className="d">

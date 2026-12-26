@@ -70,12 +70,13 @@ export default function Machine({ task, base, last, onClose, onAdd, onEdit }) {
       text.current.style.height = "auto";
       text.current.style.height = `${text.current.scrollHeight + 2}px`;
       const { clientHeight, dataset } = ticket.current.closest("dialog");
-      cutTicket(ticket.current, { room: "keys" in dataset ? 44 : clientHeight * 0.17 });
+      cutTicket(ticket.current, { sideways: document.body.classList.contains("sideways"), room: "keys" in dataset ? 44 : clientHeight * 0.17 });
     };
     fit();
     const sheet = ticket.current.closest("dialog");
-    addEventListener("resize", fit); sheet.addEventListener("keys", fit);
-    return () => { removeEventListener("resize", fit); sheet.removeEventListener("keys", fit); };
+    const size = new ResizeObserver(() => requestAnimationFrame(fit)); // after the page has turned sideways too
+    size.observe(sheet); sheet.addEventListener("keys", fit);
+    return () => { size.disconnect(); sheet.removeEventListener("keys", fit); };
   }, [d, hint, number]);
 
   // Some phone keyboards put in a new line without saying which key it was. There it means the same as Enter.
