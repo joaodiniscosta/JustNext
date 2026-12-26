@@ -1,6 +1,7 @@
 {
   "name": "justnext",
   "version": "2.0.0",
+  "license": "UNLICENSED",
   "private": true,
   "type": "module",
   "description": "A to-do app that works like a take-a-number queue: one task is served at a time.",

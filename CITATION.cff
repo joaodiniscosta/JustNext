@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use or write about this work, please cite it like this.
+type: software
+title: "JustNext"
+abstract: "A line that people can join from their phone."
+authors:
+  - given-names: João
+    family-names: Dinis Costa
+    website: https://joaodiniscosta.github.io/portfolio/
+repository-code: https://github.com/joaodiniscosta/JustNext
+version: 2.0.0

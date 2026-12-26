@@ -56,3 +56,5 @@ Every push to `main` is tested, built and published to GitHub Pages. This needs,
 | `supabase/migrations/` | Tables, ticket numbers and access rules |
 
 Built with React, Vite and Supabase. Type: Sofia Sans by Lettersoup, under the SIL Open Font License.
+
+© João Dinis Costa. All rights reserved: the code is here to be read, not to be reused. See [LICENSE](LICENSE).
