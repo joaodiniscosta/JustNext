@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { letters } from "../lib/entrance.jsx";
 import { indexFor, label, lineOf, ordinal, placeAt } from "../lib/queue";
 
 const newKey = () => `k${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
@@ -36,7 +37,7 @@ export function useLine(store) {
   }, []);
 
   const load = useCallback(async () => {
-    const data = await store.load();
+    const [data] = await Promise.all([store.load(), letters]);
     const known = new Map([...ids.current].map(([k, id]) => [id, k]));
     ids.current = new Map();
     const next = data.tasks.map((t) => {

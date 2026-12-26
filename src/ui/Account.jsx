@@ -9,7 +9,13 @@ export default function Account({ cls, user, served, waiting, canJoin, onClose, 
   const [busy, setBusy] = useState(false);
   const paper = useRef(null);
   const title = useRef(null);
-  const leave = () => { setBusy(true); onLeave(); };
+  const leave = () => {
+    setBusy(true);
+    const el = paper.current; // the receipt goes back up, and then the counter closes
+    const away = calm() ? el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" })
+      : el.animate([{ transform: "none" }, { transform: "translateY(-104%)" }], { duration: 280, easing: "cubic-bezier(.6,0,.9,.5)", fill: "forwards" });
+    away.finished.then(onLeave, onLeave);
+  };
   const rows = Object.entries(COUNTERS).map(([c, name]) => [c, name, served.filter((t) => t.c === c).length]);
   useLayoutEffect(() => {
     title.current.focus({ preventScroll: true });

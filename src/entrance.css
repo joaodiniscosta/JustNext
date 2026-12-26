@@ -1,0 +1,40 @@
+/* The ticket machine that is there while the counter opens (see lib/entrance.jsx). Nothing of it stays afterwards. */
+@property --count{syntax:"<integer>";inherits:true;initial-value:1}
+@keyframes lower{from{transform:translateY(-101%)}}
+@keyframes lift{to{transform:translateY(-230px)}}
+@keyframes print{from{transform:translateY(calc(-100% - 12px))}}
+@keyframes count{to{--count:99}}
+@keyframes rise{from{transform:translateY(46px);opacity:0}}
+
+.printer{position:fixed;inset:0;z-index:60;overflow:hidden;pointer-events:none;display:none}
+[data-js]:not([data-stage=done],[data-again],[data-bare]) .printer{display:block}
+.unit{animation:lower .28s cubic-bezier(.2,.9,.3,1) backwards}
+.printer .slab{height:64px;padding:0}
+.printer .slot{width:clamp(150px,40vw,214px)}
+.slip{position:absolute;left:50%;top:53px;z-index:1;width:clamp(124px,34vw,180px);height:calc(clamp(124px,34vw,180px)*.74);margin-left:calc(clamp(124px,34vw,180px)/-2);background:var(--paper);color:var(--print);
+  animation:print .9s .2s steps(11,end) backwards;filter:drop-shadow(0 8px 10px rgb(0 0 0/.2));
+  --tooth:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/9px 100%;-webkit-mask:var(--tooth);mask:var(--tooth)}
+.slip b{position:absolute;inset:auto 7% 24%;font:900 clamp(55px,15.2vw,80px)/.74 Tall,Impact,sans-serif;letter-spacing:-.022em;text-align:center;white-space:nowrap;animation:count 8.8s steps(98,end) infinite;counter-reset:n var(--count)}
+.slip b::after{content:"P0" counter(n,decimal-leading-zero)}
+
+/* The page is here: the ticket at the counter takes over from the slip, or the machine goes up with its paper. */
+[data-stage=in] .unit{animation:lift .36s cubic-bezier(.6,0,.9,.6) forwards}
+[data-stage=in][data-torn] .unit{animation:lift .5s .5s cubic-bezier(.6,0,.9,.4) forwards}
+[data-stage=in] .hang{overflow:visible}
+[data-torn] .slip{visibility:hidden}
+.behind{position:fixed;inset:0}
+
+[data-stage=in] .top{animation:appear .5s .85s backwards}
+[data-stage=in] .foot .big{animation:rise .55s .85s cubic-bezier(.2,1.2,.3,1) backwards}
+[data-stage=in] .foot .big+.big{animation-delay:.93s}
+[data-stage=in] .foot .status{animation:appear .5s 1.15s backwards}
+[data-stage=in] .sign{animation:rise .6s .55s cubic-bezier(.2,1.1,.3,1) backwards}
+
+/* Less motion: nothing travels. The same things come in the same order, by fading. */
+@media(prefers-reduced-motion:reduce){
+.unit{animation:appear .4s backwards}.slip{animation:none}
+.slip b{animation-duration:49s}
+[data-stage=in] .unit,[data-stage=in][data-torn] .unit{animation:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s!important}
+[data-stage=in] .foot .big,[data-stage=in] .sign{animation-name:appear}
+dialog[open]{animation:appear .3s}
+}

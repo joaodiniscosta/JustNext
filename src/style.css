@@ -217,7 +217,7 @@ ol+.flag{margin-block:22px 14px}
 .sideways .face h2{font-size:38px}
 
 .wait{position:fixed;inset:0;background:var(--f);color:var(--on);display:grid;place-content:center;justify-items:center;gap:20px;padding:20px;text-align:center}
-.wait p{font:900 clamp(48px,12vw,120px)/.86 Tall,Impact,sans-serif;letter-spacing:-.012em;animation:appear .3s .4s backwards}
+.wait p{font:900 clamp(48px,12vw,120px)/.86 Tall,Impact,sans-serif;letter-spacing:-.012em}
 .wait .small{font:600 18px/1.4 Sans,sans-serif;letter-spacing:0}
 @keyframes appear{from{opacity:0}}
 
@@ -238,4 +238,4 @@ ol+.flag{margin-block:22px 14px}
 @media(max-height:700px){.face{gap:8px;padding-block:18px 10px}.cords{height:30px}}
 @media(max-width:380px){.when .pick span,.counters .pick span{font-size:14px}}
 @media(max-width:350px){.when .pick span,.counters .pick span{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}

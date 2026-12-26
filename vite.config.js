@@ -20,6 +20,19 @@ function contentSecurityPolicy(api) {
   };
 }
 
+// The ticket machine is on the screen before anything else, so its letters are asked for at once.
+const lettersFirst = {
+  name: "letters-first",
+  apply: "build",
+  transformIndexHtml: {
+    order: "post",
+    handler(_, { bundle }) {
+      const tall = Object.keys(bundle).find((name) => /tall.*\.woff2$/.test(name));
+      return tall ? [{ tag: "link", attrs: { rel: "preload", as: "font", type: "font/woff2", crossorigin: "", href: `./${tall}` }, injectTo: "head" }] : [];
+    },
+  },
+};
+
 // Everything in the bundle is public, so a key that skips row level security must never get in.
 function refuseSecretKey(key = "") {
   let role = "";
@@ -35,7 +48,7 @@ export default defineConfig(({ mode }) => {
   return {
     base: "./",
     build: { assetsInlineLimit: 0, modulePreload: { polyfill: false } },
-    plugins: [react(), contentSecurityPolicy(env.VITE_SUPABASE_URL ? new URL(env.VITE_SUPABASE_URL).origin : "")],
+    plugins: [react(), lettersFirst, contentSecurityPolicy(env.VITE_SUPABASE_URL ? new URL(env.VITE_SUPABASE_URL).origin : "")],
     test: { include: ["tests/**/*.test.js"], testTimeout: 30000 },
   };
 });

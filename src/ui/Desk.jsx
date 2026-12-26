@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { Opening, Waiting } from "../lib/entrance.jsx";
 import { buzz, flyToLine, nudge, ripAway } from "../lib/motion";
 import { label, whyFirst } from "../lib/queue";
 import { useLine } from "../store/useLine";
@@ -98,18 +99,19 @@ export default function Desk({ store, user, canJoin, onLeave }) {
     flyToLine(copy, box, band, plan.row);
   }
 
+  if (status === "loading") return <Waiting />;
   if (status !== "ready") {
     return (
-      <main className="wait N">
-        {status === "loading" ? <p role="status">Opening the counter</p> : (
-          <><p role="alert">Can’t reach your tasks</p><p className="small">Check your connection, then try again.</p><button type="button" className="big" onClick={reopen}>Try again</button></>
-        )}
-      </main>
+      <>
+        <Opening />
+        <main className="wait N"><p role="alert">Can’t reach your tasks</p><p className="small">Check your connection, then try again.</p><button type="button" className="big" onClick={reopen}>Try again</button></main>
+      </>
     );
   }
 
   return (
     <>
+      <Opening />
       <Bands plan={plan} main={main} items={bands} label="The line" />
       <main className={`stage ${cls}`} style={stage}>
         <header className="top">

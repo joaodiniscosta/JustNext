@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { Waiting, letters } from "./lib/entrance.jsx";
 import { localStore } from "./store/local";
 import { client, supabaseStore } from "./store/supabase";
 import Desk from "./ui/Desk.jsx";
@@ -11,6 +12,9 @@ export default function App() {
   const [session, setSession] = useState(client ? undefined : null); // undefined while we find out
   const [recovering, setRecovering] = useState(false);
   const [trying, setTrying] = useState(wasTrying);
+  const [lettered, setLettered] = useState(false);
+
+  useEffect(() => { letters.then(() => setLettered(true)); }, []);
 
   useEffect(() => {
     if (!client) return undefined;
@@ -30,11 +34,12 @@ export default function App() {
   const id = session?.user.id;
   const store = useMemo(() => (id ? supabaseStore() : localStore()), [id]);
 
-  if (session === undefined) return null;
+  if (session === undefined) return <Waiting />;
   if (session && !recovering) {
     const { email, user_metadata: about } = session.user;
     return <Desk key={id} store={store} user={{ email, name: about?.name }} onLeave={() => { tryOut(false); client.auth.signOut(); }} />;
   }
   if (trying && !recovering) return <Desk key="trying" store={store} user={null} canJoin={!!client} onLeave={() => tryOut(false)} />;
+  if (!lettered) return <Waiting />;
   return <Door auth={client?.auth} recovering={recovering} onRecovered={() => setRecovering(false)} onTry={() => tryOut(true)} />;
 }

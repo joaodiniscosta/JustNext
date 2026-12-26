@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { arriving, queueUp } from "../lib/entrance.jsx";
 import { calm } from "../lib/motion";
 
 const SLIDE = { duration: 620, easing: "cubic-bezier(.7,0,.16,1)" };
@@ -12,8 +13,18 @@ function useSlide(root, bands, plan) {
   const lastPlan = useRef(null);
   useLayoutEffect(() => {
     const old = memory.current;
+    const opening = !lastPlan.current && arriving();
     const jump = calm() || (lastPlan.current && lastPlan.current !== plan); // no sliding while the window resizes
     lastPlan.current = plan;
+    if (opening) {
+      const all = bands.map((b) => {
+        const { "--x": left, "--y": top, "--bw": width, "--bh": height } = b.style;
+        return { el: root.current.querySelector(`[data-band="${b.key}"]`), from: parseFloat(plan.row ? left : top), to: { left, top, width, height } };
+      });
+      const slides = queueUp(root.current, all, plan);
+      memory.current = new Map(bands.map((b, i) => [b.key, { to: all[i].to, fontSize: b.style["--n"], slide: slides[i] }]));
+      return;
+    }
     memory.current = new Map(bands.map((b) => {
       const el = root.current.querySelector(`[data-band="${b.key}"]`);
       const text = el.querySelector("b");

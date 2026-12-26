@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { dueText, daysSince, takenText } from "../lib/dates";
+import { arriving, printOut } from "../lib/entrance.jsx";
 import { calm } from "../lib/motion";
 import { cutTicket } from "../lib/paper";
 import { COUNTERS, label } from "../lib/queue";
@@ -38,6 +39,7 @@ export default function Ticket({ task, plan, holdRef, onServe, onPass, onEdit })
   // It arrives from the line: the right on wide screens, below on tall ones.
   const row = useRef(plan.row);
   useLayoutEffect(() => {
+    if (arriving()) { printOut(holdRef.current); return; }
     if (calm()) return;
     holdRef.current.animate([
       { transform: row.current ? "translateX(70%) rotate(9deg)" : "translateY(75%) rotate(5deg)", opacity: 0 },
