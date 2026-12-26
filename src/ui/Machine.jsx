@@ -69,12 +69,26 @@ export default function Machine({ task, base, last, onClose, onAdd, onEdit }) {
       if (!text.current) return;
       text.current.style.height = "auto";
       text.current.style.height = `${text.current.scrollHeight + 2}px`;
-      cutTicket(ticket.current, { room: innerHeight * 0.17 });
+      const { clientHeight, dataset } = ticket.current.closest("dialog");
+      cutTicket(ticket.current, { room: "keys" in dataset ? 44 : clientHeight * 0.17 });
     };
     fit();
-    addEventListener("resize", fit);
-    return () => removeEventListener("resize", fit);
+    const sheet = ticket.current.closest("dialog");
+    addEventListener("resize", fit); sheet.addEventListener("keys", fit);
+    return () => { removeEventListener("resize", fit); sheet.removeEventListener("keys", fit); };
   }, [d, hint, number]);
+
+  // Some phone keyboards put in a new line without saying which key it was. There it means the same as Enter.
+  useEffect(() => {
+    const el = text.current;
+    const line = (e) => {
+      if (!/^insert(LineBreak|Paragraph)$/.test(e.inputType) || !matchMedia("(pointer:coarse)").matches) return;
+      e.preventDefault();
+      tearRef.current();
+    };
+    el.addEventListener("beforeinput", line);
+    return () => el.removeEventListener("beforeinput", line);
+  }, []);
 
   // Pull to tear: the paper resists, then gives.
   useEffect(() => {
@@ -127,7 +141,7 @@ export default function Machine({ task, base, last, onClose, onAdd, onEdit }) {
           <button type="button" className="quiet" onClick={onClose}>Cancel</button>
           <span className="slot" aria-hidden="true" />
         </div>
-        <div className="chute">
+        <div className="chute" onClick={(e) => { if (!e.target.closest("textarea,input,button,label")) text.current.blur(); /* puts the keyboard away */ }}>
           <div className="hold" ref={hold}>
             <div className={`ticket is-new ${d.c}`} ref={ticket}>
               <div className="stub">
@@ -171,11 +185,12 @@ export default function Machine({ task, base, last, onClose, onAdd, onEdit }) {
                   )}
                 </fieldset>
                 <button type="submit" className="big">{task ? "Save the ticket" : "Tear it off"}</button>
-                {hint && <p className="hint" role="status">{hint}</p>}
+                {hint && <p className={`hint${hint === PULL_HINT ? " is-pull" : ""}`} role="status">{hint}</p>}
               </div>
             </div>
           </div>
         </div>
+        <div className="dock"><button type="submit" className="big">{task ? "Save the ticket" : "Tear it off"}</button></div>
       </form>
     </Dialog>
   );

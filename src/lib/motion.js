@@ -8,6 +8,7 @@ function launch(node, style) {
   copy.classList.add("flying");
   copy.setAttribute("aria-hidden", "true");
   copy.inert = true;
+  if (node.closest("[data-keys]")) copy.dataset.keys = "";
   copy.querySelectorAll("[id],[name]").forEach((n) => { n.removeAttribute("id"); n.removeAttribute("name"); });
   Object.assign(copy.style, style);
   document.body.append(copy);

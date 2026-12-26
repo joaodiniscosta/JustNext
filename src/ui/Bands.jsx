@@ -91,8 +91,15 @@ export default function Bands({ plan, main, items, label }) {
   }, [gone]);
 
   useLayoutEffect(() => {
-    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root.current).backgroundColor;
-  }, [main.cls]);
+    const colour = getComputedStyle(root.current).backgroundColor;
+    document.querySelector('meta[name="theme-color"]').content = colour;
+    // Whatever a phone shows below the page is the colour that the page ends in.
+    const edge = plan.row ? colour : getComputedStyle(root.current.lastElementChild).backgroundColor;
+    const dye = () => { document.body.style.backgroundColor = edge; };
+    if (!arriving()) { dye(); return undefined; }
+    const wait = setTimeout(dye, 1300); // the first page slides in over the one before it
+    return () => clearTimeout(wait);
+  }, [main.cls, plan.row]);
 
   const all = [...gone.filter((g) => !bands.some((b) => b.key === g.key)).map((g) => ({ ...g, left: true })), ...bands];
   return (

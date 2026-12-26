@@ -38,7 +38,8 @@ kbd{font:700 14px/1 Sans,sans-serif;border:1.5px solid currentColor;border-radiu
 @media(hover:none){kbd{display:none}}
 
 /* The line: every waiting task is a band of its counter's colour. */
-.line{position:fixed;inset:0;overflow:hidden;background:var(--f)}
+.ruler{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;visibility:hidden;pointer-events:none}
+.line{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden;background:var(--f)}
 .band{position:absolute;left:var(--x);top:var(--y);width:var(--bw);height:var(--bh);background:var(--f);color:var(--on);overflow:hidden;text-align:start}
 .band:focus-visible{outline-offset:-6px}
 .lab{position:absolute;inset:0;display:flex;align-items:center;gap:.7em;padding:0 20px;white-space:nowrap;transition:opacity .25s .34s}
@@ -107,7 +108,7 @@ kbd{font:700 14px/1 Sans,sans-serif;border:1.5px solid currentColor;border-radiu
 dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;color:inherit;background:none;overflow:hidden}
 dialog::backdrop{background:none}
 .machine{background:var(--f);color:var(--on);transition:background .35s}
-.machine form{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.machine form{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .slab{background:var(--slab);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px clamp(18px,4vw,40px) 26px;position:relative;z-index:2;transition:background .35s}
 .slab h2{font:900 34px/1 Tall,Impact,sans-serif}
 .slot{position:absolute;left:50%;bottom:7px;translate:-50% 0;width:min(100% - 20px,476px);height:9px;border-radius:9px;background:#0009}
@@ -133,6 +134,19 @@ textarea:focus{border-bottom-width:4px;padding-bottom:4px}
 .date input{min-height:44px;border:1.5px solid currentColor;border-radius:6px;background:none;padding:0 10px;color-scheme:light}
 .machine .big{background:var(--print);border-color:var(--print);color:#fff;width:100%}
 .hint{font-size:15px;text-align:center;font-weight:600}
+/* While a phone's keyboard is up: a smaller ticket, and the button that tears it off always just above the keys. */
+.dock{display:none}
+[data-keys] .dock{display:block;padding:8px 14px 10px;position:relative;z-index:4;background:var(--f)}
+.machine .dock .big{min-height:50px;background:var(--on);border-color:var(--on);color:var(--f)}
+[data-keys] .slab{padding-block:2px 18px}
+[data-keys] .slab h2{font-size:28px}
+[data-keys] .chute{padding-bottom:14px}
+[data-keys] .is-new .stub{padding-block:14px 10px}
+[data-keys] .counters .picks{margin-top:10px}
+[data-keys] .is-new .body{padding-block:16px 24px;gap:10px;min-height:0}
+[data-keys] .is-new .body .big,[data-keys] .hint.is-pull{display:none}
+[data-keys] .hint{order:-1}
+[data-keys] textarea{font-size:23px}
 
 /* The roll and the spike. */
 .sheet{background:var(--slab);color:#fff;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 48px}

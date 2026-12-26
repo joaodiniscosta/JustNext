@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { stayAboveKeys } from "../lib/screen";
 
 /** A native modal dialog that exists only while it is open. */
 export default function Dialog({ onClose, className, labelledBy, children, ...rest }) {
@@ -9,7 +10,8 @@ export default function Dialog({ onClose, className, labelledBy, children, ...re
     const el = ref.current;
     const back = document.activeElement;
     if (!el.open) el.showModal();
-    return () => { if (el.open) el.close(); if (back?.isConnected) back.focus({ preventScroll: true }); };
+    const stop = stayAboveKeys(el);
+    return () => { stop(); if (el.open) el.close(); if (back?.isConnected) back.focus({ preventScroll: true }); };
   }, []);
   useEffect(() => {
     const el = ref.current;

@@ -27,7 +27,7 @@ export default function Ticket({ task, plan, holdRef, onServe, onPass, onEdit })
       hold.style.zoom = "";
       cutTicket(ticket.current, { holes, sideways: plan.sideways, room: counter.clientHeight * (plan.sideways ? 0.6 : 0.4) });
       const room = counter.clientHeight - 24;
-      if (hold.offsetHeight > room) hold.style.zoom = Math.max(0.6, room / hold.offsetHeight).toFixed(3);
+      if (hold.offsetHeight > room) hold.style.zoom = Math.max(0.4, room / hold.offsetHeight).toFixed(3);
     };
     fit();
     const watch = new ResizeObserver(fit);
