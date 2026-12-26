@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { dayFromNow, daysUntil, dueText } from "../src/lib/dates";
+import { addDays, dayFromNow, daysBetween, daysUntil, dueText, monthsText, shortDay, weekOf } from "../src/lib/dates";
 import { listen } from "../src/lib/listen";
 import { indexFor, label, lineOf, placeAt, rank } from "../src/lib/queue";
 
@@ -77,4 +77,22 @@ test("it hears days and urgency in English and Portuguese", () => {
 test("ticket numbers read like tickets", () => {
   expect(label({ c: "W", number: 7 })).toBe("W007");
   expect(label({ c: "U", number: 1204 })).toBe("U1204");
+});
+
+test("the calendar's weeks start on Monday, across months and years", () => {
+  expect(weekOf("2026-12-24")).toBe("2026-12-21");
+  expect(weekOf("2026-12-27")).toBe("2026-12-21"); // a Sunday closes its week
+  expect(weekOf("2027-01-01")).toBe("2026-12-28");
+  expect(addDays("2028-02-28", 1)).toBe("2028-02-29");
+  expect(addDays("2027-03-27", 2)).toBe("2027-03-29"); // the clocks change in between
+  expect(daysBetween("2027-03-27", "2027-03-29")).toBe(2);
+});
+
+test("days and months are named without room for doubt", () => {
+  expect(shortDay("2026-12-28")).toBe("28 Dec");
+  expect(shortDay("2027-09-01")).toBe("1 Sep");
+  expect(shortDay("2027-12-24")).toBe("24 Dec ’27");
+  expect(monthsText("2027-03-01", "2027-03-31")).toBe("March 2027");
+  expect(monthsText("2027-01-31", "2027-03-06")).toBe("Jan to Mar 2027");
+  expect(monthsText("2026-12-24", "2027-01-24")).toBe("Dec 2026 to Jan 2027");
 });

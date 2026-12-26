@@ -133,8 +133,6 @@ textarea:focus-visible{outline:0}
 textarea:focus{border-bottom-width:4px;padding-bottom:4px}
 .when .picks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .when .pick span{width:100%;padding:0 2px;font-size:15px;white-space:nowrap}
-.date{display:flex;align-items:center;gap:12px;margin-top:10px;font-weight:700}
-.date input{min-height:44px;border:1.5px solid currentColor;border-radius:6px;background:none;padding:0 10px;color-scheme:light}
 .machine .big{background:var(--print);border-color:var(--print);color:#fff;width:100%}
 .hint{font-size:15px;text-align:center;font-weight:600}
 /* While a phone's keyboard is up: a smaller ticket, and the button that tears it off always just above the keys. */

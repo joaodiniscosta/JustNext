@@ -1,0 +1,48 @@
+/* The calendar inside the ticket: more of the same paper, with the same ink. */
+.fold{overflow:clip;overflow-clip-margin:4px}
+.days{--row:42px;padding-top:14px}
+.days-top{display:grid;grid-template-columns:1fr 44px 44px;align-items:center}
+.days-top p{font:900 27px/1 Tall,Impact,sans-serif;letter-spacing:-.005em;white-space:nowrap}
+.days-top button{height:44px;display:grid;place-items:center;border-radius:6px}
+.days-top button:last-child{margin-inline-end:-6px;width:50px}
+.days-top button:disabled{opacity:.3;cursor:default}
+.week{display:grid;grid-template-columns:repeat(7,1fr);height:var(--row)}
+.week.names{height:26px;align-items:center;justify-items:center;font-size:13px;font-weight:600}
+.window{height:calc(var(--row)*5);overflow:clip}
+.day{position:relative;display:grid;place-items:center;font-size:17px;font-weight:700;line-height:1}
+.day>span{position:relative;width:38px;height:38px;display:grid;place-items:center;border-radius:50%}
+.day:disabled{cursor:default;color:color-mix(in srgb,currentColor 42%,transparent)}
+.day:focus-visible{outline:0}
+.day:focus-visible>span{outline:3px solid var(--print);outline-offset:1px}
+@media(hover:hover){
+  .day:not(:disabled,.punched):hover>span{background:color-mix(in srgb,var(--print) 14%,transparent)}
+  .days-top button:not(:disabled):hover{background:color-mix(in srgb,var(--print) 14%,transparent)}
+}
+.day small{position:absolute;top:1px;font-size:11px;font-weight:800;letter-spacing:0}
+.day:has(small)>span{padding-top:9px}
+.day.punched>span{padding-top:0}
+.day.punched small{display:none}
+.day.today>span{box-shadow:inset 0 0 0 2px var(--print)}
+
+/* Where one month ends and the next begins, the paper is perforated. */
+.new-month::before,.first::after{content:"";position:absolute;background:radial-gradient(circle,var(--f) 1.6px,transparent 2.1px)}
+.new-month::before{inset:-2.5px 0 auto;height:5px;background-size:7px 5px;background-repeat:round}
+.first::after{inset:2px auto 2px -2.5px;width:5px;background-size:5px 7px;background-repeat:round}
+.week:first-child .new-month::before{display:none}
+
+/* The day you choose is punched through the paper: you see the wall behind. */
+.day.punched>span{background:var(--f);color:var(--on);box-shadow:inset 0 2px 3px rgb(0 0 0/.42),0 1px 0 rgb(255 255 255/.5)}
+:root:not([data-calm]) .day.punched>span{animation:punch .24s cubic-bezier(.2,1.5,.4,1)}
+@keyframes punch{from{transform:scale(.45)}}
+
+/* A tiny ticket for each one already due that day, three at most. */
+.day i{position:absolute;bottom:4px;display:flex;gap:2px}
+.day i b,.key b{width:6px;height:4px;border-radius:1px;background:currentColor}
+.key{display:flex;align-items:center;gap:8px;justify-content:center;font-size:14px;font-weight:600;padding-top:8px}
+.key b{width:9px;height:6px}
+.sideways .days{--row:38px;padding-top:6px}
+.sideways .day>span{width:35px;height:35px}
+/* Lying down, the number and the counters stay in sight beside it. */
+.sideways .machine .no{position:sticky;top:22px}
+.sideways .machine .counters{position:sticky;bottom:16px}
+@media(max-width:350px){.days-top p{font-size:23px}}

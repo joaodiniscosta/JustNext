@@ -13,6 +13,34 @@ export function dayFromNow(n = 0) {
   return toIso(d);
 }
 
+export function addDays(iso, n) {
+  const [y, m, d] = parts(iso);
+  return toIso(new Date(y, m - 1, d + n));
+}
+
+/** The Monday of that day's week. */
+export const weekOf = (iso) => addDays(iso, -((at(iso).getDay() + 6) % 7));
+
+export const daysBetween = (a, b) => Math.round((at(b) - at(a)) / DAY);
+
+const say = (iso, how) => at(iso).toLocaleDateString("en-GB", how);
+export const fullDay = (iso) => say(iso, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+export const monthOf = (iso) => say(iso, { month: "short" }).slice(0, 3);
+
+/** "28 Dec", with the year only when the month alone could be misread. */
+export function shortDay(iso) {
+  const day = `${parts(iso)[2]} ${monthOf(iso)}`;
+  return Math.abs(daysUntil(iso)) > 300 ? `${day} ’${iso.slice(2, 4)}` : day;
+}
+
+/** The months from one day to another: "March 2027", "Jan to Mar 2027", "Dec 2026 to Jan 2027". */
+export function monthsText(from, to) {
+  const [y1, m1] = parts(from);
+  const [y2, m2] = parts(to);
+  if (y1 === y2 && m1 === m2) return say(from, { month: "long", year: "numeric" });
+  return `${monthOf(from)}${y1 === y2 ? "" : ` ${y1}`} to ${monthOf(to)} ${y2}`;
+}
+
 export function daysUntil(iso) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);

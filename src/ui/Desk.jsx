@@ -150,7 +150,7 @@ export default function Desk({ store, user, canJoin, onLeave }) {
 
       {open?.task !== undefined && (
         <Machine
-          task={open.task} base={now && now.c !== "U" ? now.c : "W"} last={last} onClose={close} onAdd={add}
+          task={open.task} base={now && now.c !== "U" ? now.c : "W"} last={last} line={line} onClose={close} onAdd={add}
           onEdit={(key, change) => { actions.edit(key, change); close(); }}
         />
       )}

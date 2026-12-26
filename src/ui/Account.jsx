@@ -20,7 +20,7 @@ export default function Account({ cls, user, served, waiting, canJoin, onClose, 
   useLayoutEffect(() => {
     title.current.focus({ preventScroll: true });
     paper.current.parentElement.scrollTop = 0;
-    if (!calm()) paper.current.animate([{ transform: "translateY(-102%)" }, { transform: "none" }], { duration: 560, easing: "steps(11,end)" });
+    if (!calm()) paper.current.animate([{ transform: "translateY(-102%)" }, { transform: "none" }], { duration: 460, easing: "cubic-bezier(.22,.8,.26,1)" });
   }, []);
   return (
     <Dialog className={`till ${cls}`} labelledBy="account-title" onClose={onClose} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
