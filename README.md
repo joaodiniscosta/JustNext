@@ -1,6 +1,6 @@
 # JustNext
 
-<a href="https://joaodiniscosta.github.io/JustNext/"><img src="docs/demo.webp" width="100%" alt="Demo of JustNext: a ticket is swiped away when its task is done, another lets one pass, a new ticket is written and torn from the machine, and the same line is used on a phone."></a>
+<a href="https://joaodiniscosta.github.io/JustNext/"><img src="docs/demo.webp" width="100%" alt="Demo of JustNext: the machine prints the first ticket, a ticket is swiped away when its task is done, another lets one pass, a new one is written, dated on its own calendar and torn off, and the same line is used on a phone."></a>
 
 **[Open the app](https://joaodiniscosta.github.io/JustNext/)** or [watch the demo as a video](https://joaodiniscosta.github.io/JustNext/demo.mp4).
 
