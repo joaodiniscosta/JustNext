@@ -10,11 +10,12 @@ const A = "00000000-0000-0000-0000-00000000000c"; // ana@example.com
 const migration = readFileSync(new URL("../supabase/migrations/20261224_line.sql", import.meta.url), "utf8");
 let db;
 
-const as = (user, sql, params) => db.transaction(async (tx) => {
-  await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: user })]);
-  await tx.exec(`set local role ${user ? "authenticated" : "anon"}`);
-  return (await tx.query(sql, params)).rows;
-});
+const as = (user, sql, params) =>
+  db.transaction(async (tx) => {
+    await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: user })]);
+    await tx.exec(`set local role ${user ? "authenticated" : "anon"}`);
+    return (await tx.query(sql, params)).rows;
+  });
 
 beforeAll(async () => {
   db = new PGlite();
@@ -43,12 +44,18 @@ beforeAll(async () => {
 
 test("old tasks find their owner and get numbers in order", async () => {
   const rows = await as(A, "select task, number from public.todos order by category desc, number");
-  expect(rows).toEqual([{ task: "first", number: 1 }, { task: "second", number: 2 }, { task: "soon", number: 1 }]);
+  expect(rows).toEqual([
+    { task: "first", number: 1 },
+    { task: "second", number: 2 },
+    { task: "soon", number: 1 },
+  ]);
 });
 
 test("a username shared by two accounts is never guessed", async () => {
-  expect((await db.query("select task from public.todos where user_id is null order by id")).rows)
-    .toEqual([{ task: "from gmail" }, { task: "from hotmail" }]);
+  expect((await db.query("select task from public.todos where user_id is null order by id")).rows).toEqual([
+    { task: "from gmail" },
+    { task: "from hotmail" },
+  ]);
   await db.query("update public.todos set user_id = $1 where task = 'from gmail'", [G]);
   expect(await as(G, "select task, number from public.todos")).toEqual([{ task: "from gmail", number: 1 }]);
   expect(await as(H, "select task from public.todos")).toEqual([]);
@@ -59,16 +66,24 @@ test("numbers follow the last one, per account and category, and can't be faked"
   const [row] = await as(A, add, ["Work"]);
   expect(row).toMatchObject({ number: 3, user_id: A });
   expect(await as(H, add, ["Work"])).toMatchObject([{ number: 1 }]);
-  expect(await as(A, "update public.todos set number = 50 where id = $1 returning number", [row.id])).toEqual([{ number: 3 }]);
-  expect(await as(A, "update public.todos set category = 'Urgent' where id = $1 returning number", [row.id])).toEqual([{ number: 2 }]);
+  expect(await as(A, "update public.todos set number = 50 where id = $1 returning number", [row.id])).toEqual([
+    { number: 3 },
+  ]);
+  expect(await as(A, "update public.todos set category = 'Urgent' where id = $1 returning number", [row.id])).toEqual([
+    { number: 2 },
+  ]);
 });
 
 test("one account can't read, change, plant or give away another's tasks", async () => {
   const [{ id }] = (await db.query("select id from public.todos where task = 'second'")).rows;
   expect(await as(H, "select * from public.todos where id = $1", [id])).toEqual([]);
   expect(await as(H, "update public.todos set task = 'hacked' where id = $1 returning id", [id])).toEqual([]);
-  await expect(as(H, "insert into public.todos (task, category, user_id) values ('planted', 'Work', $1)", [A])).rejects.toThrow(/row-level security/);
-  await expect(as(A, "update public.todos set user_id = $2 where id = $1", [id, H])).rejects.toThrow(/row-level security/);
+  await expect(
+    as(H, "insert into public.todos (task, category, user_id) values ('planted', 'Work', $1)", [A]),
+  ).rejects.toThrow(/row-level security/);
+  await expect(as(A, "update public.todos set user_id = $2 where id = $1", [id, H])).rejects.toThrow(
+    /row-level security/,
+  );
   await expect(as(A, "delete from public.todos where id = $1", [id])).rejects.toThrow(/permission denied/);
   await expect(as(H, "update public.counters set last = 0")).rejects.toThrow(/permission denied/);
   expect(await as(H, "select username from public.profiles")).toEqual([{ username: "joao" }]);

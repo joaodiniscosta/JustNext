@@ -19,7 +19,9 @@ export const isWaiting = (t) => !t.done && !t.dropped;
 export function lineOf(tasks) {
   const waiting = tasks.filter(isWaiting);
   const line = waiting.filter((t) => t.position !== null).sort((a, b) => a.position - b.position);
-  waiting.filter((t) => t.position === null).sort((a, b) => a.at - b.at)
+  waiting
+    .filter((t) => t.position === null)
+    .sort((a, b) => a.at - b.at)
     .forEach((t) => line.splice(indexFor(line, t), 0, t));
   return line;
 }
@@ -62,5 +64,4 @@ export function whyFirst(t, called) {
   return "First because its date is nearest.";
 }
 
-export const ordinal = (n) =>
-  `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
+export const ordinal = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;

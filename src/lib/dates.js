@@ -1,7 +1,10 @@
 // Due dates are plain local days ("2026-12-24"), never timestamps.
 const DAY = 864e5;
 const parts = (iso) => iso.split("-").map(Number);
-const at = (iso) => { const [y, m, d] = parts(iso); return new Date(y, m - 1, d); };
+const at = (iso) => {
+  const [y, m, d] = parts(iso);
+  return new Date(y, m - 1, d);
+};
 
 export const toIso = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

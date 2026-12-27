@@ -11,13 +11,24 @@ export default function Dialog({ onClose, className, labelledBy, children, ...re
     const back = document.activeElement;
     if (!el.open) el.showModal();
     const stop = stayAboveKeys(el);
-    return () => { stop(); if (el.open) el.close(); if (back?.isConnected) back.focus({ preventScroll: true }); };
+    return () => {
+      stop();
+      if (el.open) el.close();
+      if (back?.isConnected) back.focus({ preventScroll: true });
+    };
   }, []);
   useEffect(() => {
     const el = ref.current;
-    const cancel = (e) => { e.preventDefault(); close.current(); };
+    const cancel = (e) => {
+      e.preventDefault();
+      close.current();
+    };
     el.addEventListener("cancel", cancel);
     return () => el.removeEventListener("cancel", cancel);
   }, []);
-  return <dialog ref={ref} className={className} aria-labelledby={labelledBy} {...rest}>{children}</dialog>;
+  return (
+    <dialog ref={ref} className={className} aria-labelledby={labelledBy} {...rest}>
+      {children}
+    </dialog>
+  );
 }

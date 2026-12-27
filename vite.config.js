@@ -28,7 +28,15 @@ const lettersFirst = {
     order: "post",
     handler(_, { bundle }) {
       const tall = Object.keys(bundle).find((name) => /tall.*\.woff2$/.test(name));
-      return tall ? [{ tag: "link", attrs: { rel: "preload", as: "font", type: "font/woff2", crossorigin: "", href: `./${tall}` }, injectTo: "head" }] : [];
+      return tall
+        ? [
+            {
+              tag: "link",
+              attrs: { rel: "preload", as: "font", type: "font/woff2", crossorigin: "", href: `./${tall}` },
+              injectTo: "head",
+            },
+          ]
+        : [];
     },
   },
 };
@@ -36,7 +44,11 @@ const lettersFirst = {
 // Everything in the bundle is public, so a key that skips row level security must never get in.
 function refuseSecretKey(key = "") {
   let role = "";
-  try { role = JSON.parse(atob(key.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).role; } catch { /* not a JWT */ }
+  try {
+    role = JSON.parse(atob(key.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).role;
+  } catch {
+    /* not a JWT */
+  }
   if (key.startsWith("sb_secret_") || role === "service_role") {
     throw new Error("VITE_SUPABASE_KEY is a secret key. Use the publishable (anon) key instead.");
   }
@@ -48,7 +60,11 @@ export default defineConfig(({ mode }) => {
   return {
     base: "./",
     build: { assetsInlineLimit: 0, modulePreload: { polyfill: false } },
-    plugins: [react(), lettersFirst, contentSecurityPolicy(env.VITE_SUPABASE_URL ? new URL(env.VITE_SUPABASE_URL).origin : "")],
+    plugins: [
+      react(),
+      lettersFirst,
+      contentSecurityPolicy(env.VITE_SUPABASE_URL ? new URL(env.VITE_SUPABASE_URL).origin : ""),
+    ],
     test: { include: ["tests/**/*.test.js"], testTimeout: 30000 },
   };
 });

@@ -5,14 +5,16 @@ import { COUNTERS, letterOf } from "../lib/queue";
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_KEY;
 
-export const client = url && key
-  ? createClient(url, key, {
-      global: {
-        // Lets a change finish saving when the page is closed right after a swipe.
-        fetch: (input, init = {}) => fetch(input, { ...init, keepalive: init.method !== undefined && init.method !== "GET" }),
-      },
-    })
-  : null;
+export const client =
+  url && key
+    ? createClient(url, key, {
+        global: {
+          // Lets a change finish saving when the page is closed right after a swipe.
+          fetch: (input, init = {}) =>
+            fetch(input, { ...init, keepalive: init.method !== undefined && init.method !== "GET" }),
+        },
+      })
+    : null;
 
 const FIELDS = "id, task, category, number, due_date, created_at, completed, done_at, dropped_at, passes, position";
 
@@ -39,7 +41,13 @@ const WRITE = {
   done: (v) => ({ completed: !!v, done_at: time(v) }),
   dropped: (v) => ({ dropped_at: time(v) }),
 };
-const toRow = (t) => Object.assign({}, ...Object.keys(WRITE).filter((k) => k in t).map((k) => WRITE[k](t[k])));
+const toRow = (t) =>
+  Object.assign(
+    {},
+    ...Object.keys(WRITE)
+      .filter((k) => k in t)
+      .map((k) => WRITE[k](t[k])),
+  );
 
 const check = ({ data, error }) => {
   if (error) throw error;
@@ -57,7 +65,9 @@ export function supabaseStore(db = client) {
         db.from("counters").select("category, last"),
       ]).then((all) => all.map(check));
       const last = { W: 0, P: 0, S: 0, U: 0 };
-      counters.forEach((r) => { last[letterOf(r.category)] = r.last; });
+      counters.forEach((r) => {
+        last[letterOf(r.category)] = r.last;
+      });
       return { tasks: [...waiting, ...served].map(fromRow), last };
     },
     async add(t) {

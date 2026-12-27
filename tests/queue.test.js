@@ -7,7 +7,17 @@ beforeEach(() => vi.useFakeTimers({ now: new Date(2026, 11, 24, 23, 30) })); // 
 afterEach(() => vi.useRealTimers());
 
 let n = 0;
-const task = (c, due = null, more = {}) => ({ key: `k${++n}`, c, due, at: n, number: n, position: null, done: null, dropped: null, ...more });
+const task = (c, due = null, more = {}) => ({
+  key: `k${++n}`,
+  c,
+  due,
+  at: n,
+  number: n,
+  position: null,
+  done: null,
+  dropped: null,
+  ...more,
+});
 const move = (line, patches) => line.map((t) => ({ ...t, ...patches.find((p) => p.key === t.key) }));
 
 test("urgent goes first even without a date, then late, today, dated and undated", () => {

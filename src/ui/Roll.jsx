@@ -12,20 +12,29 @@ export default function Roll({ line, onClose, onCall, onEdit, onDrop }) {
   const shown = line.filter((t) => only === "all" || t.c === only);
   useLayoutEffect(() => {
     if (calm()) return;
-    [...strip.current.children].slice(0, 14).forEach((li, i) => li.animate( // it unrolls, ticket by ticket
-      [{ transform: "translateY(-70%)", opacity: 0 }, { transform: "none", opacity: 1 }],
-      { duration: 340, delay: i * 48, easing: "cubic-bezier(.2,1.1,.3,1)", fill: "backwards" },
-    ));
+    [...strip.current.children].slice(0, 14).forEach((li, i) =>
+      li.animate(
+        // it unrolls, ticket by ticket
+        [
+          { transform: "translateY(-70%)", opacity: 0 },
+          { transform: "none", opacity: 1 },
+        ],
+        { duration: 340, delay: i * 48, easing: "cubic-bezier(.2,1.1,.3,1)", fill: "backwards" },
+      ),
+    );
   }, []);
   return (
     <Dialog className={`sheet roll ${line[0]?.c || "N"}`} labelledBy="roll-title" onClose={onClose}>
       <div className="sheet-top">
         <h2 id="roll-title">Waiting</h2>
-        <button type="button" className="quiet" onClick={onClose}>Close</button>
+        <button type="button" className="quiet" onClick={onClose}>
+          Close
+        </button>
         <div className="picks filters" role="group" aria-label="Show">
           {[["all", "All"], ...Object.entries(COUNTERS)].map(([v, name]) => (
             <label className="pick" key={v}>
-              <input type="radio" name="only" checked={only === v} onChange={() => setOnly(v)} /><span>{name}</span>
+              <input type="radio" name="only" checked={only === v} onChange={() => setOnly(v)} />
+              <span>{name}</span>
             </label>
           ))}
         </div>
@@ -39,14 +48,23 @@ export default function Roll({ line, onClose, onCall, onEdit, onDrop }) {
               <div>
                 <p className="t">{t.text}</p>
                 <p className="d">
-                  {first && "Being served now. "}{dueText(t.due)}
+                  {first && "Being served now. "}
+                  {dueText(t.due)}
                   {t.passes > 0 && `. Passed over ${t.passes === 1 ? "once" : `${t.passes} times`}`}
                 </p>
               </div>
               <div className="do">
-                {!first && <button type="button" className="text" onClick={() => onCall(t.key)}>Call now</button>}
-                <button type="button" className="text" onClick={() => onEdit(t)}>Rewrite</button>
-                <button type="button" className="text" onClick={() => onDrop(t.key)}>Drop</button>
+                {!first && (
+                  <button type="button" className="text" onClick={() => onCall(t.key)}>
+                    Call now
+                  </button>
+                )}
+                <button type="button" className="text" onClick={() => onEdit(t)}>
+                  Rewrite
+                </button>
+                <button type="button" className="text" onClick={() => onDrop(t.key)}>
+                  Drop
+                </button>
               </div>
             </li>
           );

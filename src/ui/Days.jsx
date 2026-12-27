@@ -38,10 +38,21 @@ export default function Days({ value, line, except, onPick, onClose }) {
   }
   function move(e) {
     const step = {
-      ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, PageUp: -PAGE * 7, PageDown: PAGE * 7,
-      Home: -daysBetween(weekOf(cursor), cursor), End: 6 - daysBetween(weekOf(cursor), cursor),
+      ArrowLeft: -1,
+      ArrowRight: 1,
+      ArrowUp: -7,
+      ArrowDown: 7,
+      PageUp: -PAGE * 7,
+      PageDown: PAGE * 7,
+      Home: -daysBetween(weekOf(cursor), cursor),
+      End: 6 - daysBetween(weekOf(cursor), cursor),
     }[e.key];
-    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); onClose(); return; }
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      onClose();
+      return;
+    }
     if (step === undefined || !e.target.dataset.day) return;
     e.preventDefault();
     let day = addDays(cursor, step);
@@ -65,7 +76,11 @@ export default function Days({ value, line, except, onPick, onClose }) {
     if (!shift) return undefined;
     const row = paper.current.firstElementChild.offsetHeight;
     const y = (n) => ({ transform: `translateY(${-n * row}px)` });
-    const feed = paper.current.animate(shift > 0 ? [y(0), y(shift)] : [y(-shift), y(0)], { duration: 260 + 40 * Math.abs(shift), easing: "cubic-bezier(.4,0,.15,1)", fill: "forwards" });
+    const feed = paper.current.animate(shift > 0 ? [y(0), y(shift)] : [y(-shift), y(0)], {
+      duration: 260 + 40 * Math.abs(shift),
+      easing: "cubic-bezier(.4,0,.15,1)",
+      fill: "forwards",
+    });
     feed.onfinish = () => setRoll((r) => ({ top: r.top, from: r.top }));
     return () => feed.cancel();
   }, [shift, roll]);
@@ -74,12 +89,20 @@ export default function Days({ value, line, except, onPick, onClose }) {
     <div className="days" role="group" aria-label="Pick a day" onKeyDown={move}>
       <div className="days-top">
         <p aria-live="polite">{monthsText(roll.top < today ? today : roll.top, last(roll.top))}</p>
-        <button type="button" aria-label="Earlier weeks" disabled={roll.top <= start} onClick={() => page(-PAGE)}><Arrow up /></button>
-        <button type="button" aria-label="Later weeks" onClick={() => page(PAGE)}><Arrow /></button>
+        <button type="button" aria-label="Earlier weeks" disabled={roll.top <= start} onClick={() => page(-PAGE)}>
+          <Arrow up />
+        </button>
+        <button type="button" aria-label="Later weeks" onClick={() => page(PAGE)}>
+          <Arrow />
+        </button>
       </div>
       <div role="grid" aria-label="Days">
         <div className="week names" role="row">
-          {WEEK.map((d) => <span key={d} role="columnheader" aria-label={d}>{d.slice(0, 3)}</span>)}
+          {WEEK.map((d) => (
+            <span key={d} role="columnheader" aria-label={d}>
+              {d.slice(0, 3)}
+            </span>
+          ))}
         </div>
         <div className="window" role="presentation">
           <div ref={paper} role="presentation">
@@ -90,16 +113,31 @@ export default function Days({ value, line, except, onPick, onClose }) {
                   const waiting = due[day] || 0;
                   return (
                     <button
-                      type="button" role="gridcell" key={day} data-day={day} disabled={day < today} tabIndex={day === cursor ? 0 : -1}
+                      type="button"
+                      role="gridcell"
+                      key={day}
+                      data-day={day}
+                      disabled={day < today}
+                      tabIndex={day === cursor ? 0 : -1}
                       className={`day${n < 8 ? " new-month" : ""}${n === 1 && i ? " first" : ""}${day === today ? " today" : ""}${day === value ? " punched" : ""}`}
-                      aria-selected={day === value} aria-current={day === today ? "date" : undefined}
+                      aria-selected={day === value}
+                      aria-current={day === today ? "date" : undefined}
                       aria-label={`${fullDay(day)}${waiting ? `, ${waiting} ${waiting === 1 ? "ticket" : "tickets"} due` : ""}`}
-                      onClick={() => { setCursor(day); onPick(day); }}
+                      onClick={() => {
+                        setCursor(day);
+                        onPick(day);
+                      }}
                     >
                       <span>
                         {n === 1 && <small>{monthOf(day)}</small>}
                         {n}
-                        {waiting > 0 && <i>{Array.from({ length: Math.min(3, waiting) }, (_, k) => <b key={k} />)}</i>}
+                        {waiting > 0 && (
+                          <i>
+                            {Array.from({ length: Math.min(3, waiting) }, (_, k) => (
+                              <b key={k} />
+                            ))}
+                          </i>
+                        )}
                       </span>
                     </button>
                   );
@@ -109,11 +147,17 @@ export default function Days({ value, line, except, onPick, onClose }) {
           </div>
         </div>
       </div>
-      {Object.keys(due).some((day) => day >= today) && <p className="key"><b aria-hidden="true" /> A ticket already due that day</p>}
+      {Object.keys(due).some((day) => day >= today) && (
+        <p className="key">
+          <b aria-hidden="true" /> A ticket already due that day
+        </p>
+      )}
     </div>
   );
 }
 
 const Arrow = ({ up }) => (
-  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d={up ? "M5 15.5 12 8.5l7 7" : "M5 8.5l7 7 7-7"} fill="none" stroke="currentColor" strokeWidth="2.6" /></svg>
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+    <path d={up ? "M5 15.5 12 8.5l7 7" : "M5 8.5l7 7 7-7"} fill="none" stroke="currentColor" strokeWidth="2.6" />
+  </svg>
 );

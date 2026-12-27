@@ -40,5 +40,6 @@ export function cutTicket(ticket, { holes = 0, sideways = false, part = "all", r
   if (room) fitNumber(ticket, stub, room);
   const w = ticket.offsetWidth;
   const h = ticket.offsetHeight;
-  if (w && h) ticket.style.clipPath = outline(w, h, sideways ? stub.offsetWidth : stub.offsetHeight, holes, { sideways, part });
+  if (w && h)
+    ticket.style.clipPath = outline(w, h, sideways ? stub.offsetWidth : stub.offsetHeight, holes, { sideways, part });
 }

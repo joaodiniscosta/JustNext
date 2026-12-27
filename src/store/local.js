@@ -11,8 +11,19 @@ function samples() {
     return Math.min(+d, Date.now() - 6e4);
   };
   let id = 0;
-  const t = (c, number, text, due, at, more = {}) =>
-    ({ id: ++id, c, number, text, due, at, passes: 0, position: null, done: null, dropped: null, ...more });
+  const t = (c, number, text, due, at, more = {}) => ({
+    id: ++id,
+    c,
+    number,
+    text,
+    due,
+    at,
+    passes: 0,
+    position: null,
+    done: null,
+    dropped: null,
+    ...more,
+  });
   const tasks = [
     t("U", 3, "Renew the parking permit before midnight", dayFromNow(0), ago(0, 9, 12)),
     t("W", 14, "Send the release notes to the client team", dayFromNow(0), ago(1, 17, 40)),
@@ -36,9 +47,19 @@ const empty = () => ({ id: 0, last: { W: 0, P: 0, S: 0, U: 0 }, tasks: [] });
 
 export function localStore() {
   let data = null;
-  try { data = JSON.parse(localStorage.getItem(KEY)); } catch { /* storage can be blocked */ }
+  try {
+    data = JSON.parse(localStorage.getItem(KEY));
+  } catch {
+    /* storage can be blocked */
+  }
   if (!data || !Array.isArray(data.tasks)) data = samples();
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* the page still works */ } };
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch {
+      /* the page still works */
+    }
+  };
 
   return {
     local: true,
@@ -71,4 +92,3 @@ export function localStore() {
     },
   };
 }
-

@@ -19,31 +19,42 @@ function useSlide(root, bands, plan) {
     if (opening) {
       const all = bands.map((b) => {
         const { "--x": left, "--y": top, "--bw": width, "--bh": height } = b.style;
-        return { el: root.current.querySelector(`[data-band="${b.key}"]`), from: parseFloat(plan.row ? left : top), to: { left, top, width, height } };
+        return {
+          el: root.current.querySelector(`[data-band="${b.key}"]`),
+          from: parseFloat(plan.row ? left : top),
+          to: { left, top, width, height },
+        };
       });
       const slides = queueUp(root.current, all, plan);
-      memory.current = new Map(bands.map((b, i) => [b.key, { to: all[i].to, fontSize: b.style["--n"], slide: slides[i] }]));
+      memory.current = new Map(
+        bands.map((b, i) => [b.key, { to: all[i].to, fontSize: b.style["--n"], slide: slides[i] }]),
+      );
       return;
     }
-    memory.current = new Map(bands.map((b) => {
-      const el = root.current.querySelector(`[data-band="${b.key}"]`);
-      const text = el.querySelector("b");
-      const { "--x": left, "--y": top, "--bw": width, "--bh": height, "--n": fontSize } = b.style;
-      const to = { left, top, width, height };
-      const was = old.get(b.key);
-      let from = was?.to;
-      if (was?.slide?.playState === "running") {
-        const now = getComputedStyle(el);
-        from = { left: now.left, top: now.top, width: now.width, height: now.height };
-      }
-      // A new band grows out of its own far edge.
-      from ??= plan.row ? { ...to, left: `calc(${left} + ${width})`, width: "0px" } : { ...to, top: `calc(${top} + ${height})`, height: "0px" };
-      was?.slide?.cancel();
-      const moves = !jump && Object.keys(to).some((k) => from[k] !== to[k]);
-      const slide = moves ? el.animate([from, to], SLIDE) : null;
-      if (moves && was && text && was.fontSize !== fontSize) text.animate([{ fontSize: was.fontSize }, { fontSize }], SLIDE);
-      return [b.key, { to, fontSize, slide }];
-    }));
+    memory.current = new Map(
+      bands.map((b) => {
+        const el = root.current.querySelector(`[data-band="${b.key}"]`);
+        const text = el.querySelector("b");
+        const { "--x": left, "--y": top, "--bw": width, "--bh": height, "--n": fontSize } = b.style;
+        const to = { left, top, width, height };
+        const was = old.get(b.key);
+        let from = was?.to;
+        if (was?.slide?.playState === "running") {
+          const now = getComputedStyle(el);
+          from = { left: now.left, top: now.top, width: now.width, height: now.height };
+        }
+        // A new band grows out of its own far edge.
+        from ??= plan.row
+          ? { ...to, left: `calc(${left} + ${width})`, width: "0px" }
+          : { ...to, top: `calc(${top} + ${height})`, height: "0px" };
+        was?.slide?.cancel();
+        const moves = !jump && Object.keys(to).some((k) => from[k] !== to[k]);
+        const slide = moves ? el.animate([from, to], SLIDE) : null;
+        if (moves && was && text && was.fontSize !== fontSize)
+          text.animate([{ fontSize: was.fontSize }, { fontSize }], SLIDE);
+        return [b.key, { to, fontSize, slide }];
+      }),
+    );
   }, [root, bands, plan]);
 }
 
@@ -95,8 +106,13 @@ export default function Bands({ plan, main, items, label }) {
     document.querySelector('meta[name="theme-color"]').content = colour;
     // Whatever a phone shows below the page is the colour that the page ends in.
     const edge = plan.row ? colour : getComputedStyle(root.current.lastElementChild).backgroundColor;
-    const dye = () => { document.body.style.backgroundColor = edge; };
-    if (!arriving()) { dye(); return undefined; }
+    const dye = () => {
+      document.body.style.backgroundColor = edge;
+    };
+    if (!arriving()) {
+      dye();
+      return undefined;
+    }
     const wait = setTimeout(dye, 1300); // the first page slides in over the one before it
     return () => clearTimeout(wait);
   }, [main.cls, plan.row]);

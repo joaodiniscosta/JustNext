@@ -6,7 +6,13 @@ import Desk from "./ui/Desk.jsx";
 import Door from "./ui/Door.jsx";
 
 const TRYING = "justnext-trying";
-const wasTrying = () => { try { return localStorage.getItem(TRYING) === "1"; } catch { return false; } };
+const wasTrying = () => {
+  try {
+    return localStorage.getItem(TRYING) === "1";
+  } catch {
+    return false;
+  }
+};
 
 export default function App() {
   const [session, setSession] = useState(client ? undefined : null); // undefined while we find out
@@ -14,7 +20,9 @@ export default function App() {
   const [trying, setTrying] = useState(wasTrying);
   const [lettered, setLettered] = useState(false);
 
-  useEffect(() => { letters.then(() => setLettered(true)); }, []);
+  useEffect(() => {
+    letters.then(() => setLettered(true));
+  }, []);
 
   useEffect(() => {
     if (!client) return undefined;
@@ -27,7 +35,12 @@ export default function App() {
   }, []);
 
   const tryOut = useCallback((on) => {
-    try { if (on) localStorage.setItem(TRYING, "1"); else localStorage.removeItem(TRYING); } catch { /* fine */ }
+    try {
+      if (on) localStorage.setItem(TRYING, "1");
+      else localStorage.removeItem(TRYING);
+    } catch {
+      /* fine */
+    }
     setTrying(on);
   }, []);
 
@@ -37,9 +50,27 @@ export default function App() {
   if (session === undefined) return <Waiting />;
   if (session && !recovering) {
     const { email, user_metadata: about } = session.user;
-    return <Desk key={id} store={store} user={{ email, name: about?.name }} onLeave={() => { tryOut(false); client.auth.signOut(); }} />;
+    return (
+      <Desk
+        key={id}
+        store={store}
+        user={{ email, name: about?.name }}
+        onLeave={() => {
+          tryOut(false);
+          client.auth.signOut();
+        }}
+      />
+    );
   }
-  if (trying && !recovering) return <Desk key="trying" store={store} user={null} canJoin={!!client} onLeave={() => tryOut(false)} />;
+  if (trying && !recovering)
+    return <Desk key="trying" store={store} user={null} canJoin={!!client} onLeave={() => tryOut(false)} />;
   if (!lettered) return <Waiting />;
-  return <Door auth={client?.auth} recovering={recovering} onRecovered={() => setRecovering(false)} onTry={() => tryOut(true)} />;
+  return (
+    <Door
+      auth={client?.auth}
+      recovering={recovering}
+      onRecovered={() => setRecovering(false)}
+      onTry={() => tryOut(true)}
+    />
+  );
 }

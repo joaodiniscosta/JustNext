@@ -38,7 +38,8 @@ export default function Desk({ store, user, canJoin, onLeave }) {
   const pass = useCallback(() => {
     if (!now) return false;
     const went = actions.pass();
-    if (went) buzz(14); else nudge(hold.current);
+    if (went) buzz(14);
+    else nudge(hold.current);
     return went;
   }, [actions, now]);
 
@@ -51,13 +52,18 @@ export default function Desk({ store, user, canJoin, onLeave }) {
       const k = e.key.toLowerCase();
       if (k === "d" || k === "arrowright") serve();
       else if (k === "p" || k === "arrowleft") pass();
-      else if (k === "n") { e.preventDefault(); write(); }
+      else if (k === "n") {
+        e.preventDefault();
+        write();
+      }
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
   }, [open, status, serve, pass, write]);
 
-  useEffect(() => { document.title = now ? `${label(now)} ${now.text}` : "JustNext"; }, [now]);
+  useEffect(() => {
+    document.title = now ? `${label(now)} ${now.text}` : "JustNext";
+  }, [now]);
 
   const bands = useMemo(() => {
     const rest = line.slice(1);
@@ -67,26 +73,49 @@ export default function Desk({ store, user, canJoin, onLeave }) {
       const size = plan.sizes[i];
       const direct = size >= TOUCH;
       return {
-        key: t.key, cls: t.c, size, no: label(t), text: t.text,
+        key: t.key,
+        cls: t.c,
+        size,
+        no: label(t),
+        text: t.text,
         label: direct ? `Call ${label(t)} now: ${t.text}` : `${label(t)}, ${t.text}. See everyone waiting`,
         onClick: () => {
-          if (!direct) { setOpen("roll"); return; }
+          if (!direct) {
+            setOpen("roll");
+            return;
+          }
           actions.call(t.key);
           doneButton.current?.focus({ preventScroll: true });
         },
       };
     });
     const edge = items.length ? items[items.length - 1].cls : cls;
-    if (over) items.push({ key: "more", cls: `${cls} more`, size: plan.sizes[room - 1], no: `+${over}`, label: `${over} more waiting. See everyone`, onClick: () => setOpen("roll") });
+    if (over)
+      items.push({
+        key: "more",
+        cls: `${cls} more`,
+        size: plan.sizes[room - 1],
+        no: `+${over}`,
+        label: `${over} more waiting. See everyone`,
+        onClick: () => setOpen("roll"),
+      });
     items.push({
-      key: "take", cls: `take ${over ? `${cls} after-more` : edge}`, size: line.length ? plan.end : Math.round(plan.end * 1.5),
+      key: "take",
+      cls: `take ${over ? `${cls} after-more` : edge}`,
+      size: line.length ? plan.end : Math.round(plan.end * 1.5),
       ink: line.length ? (plan.row ? 66 * Math.max(0.8, plan.end / 116) : 44) : 60,
-      no: "Take a number", label: "Take a number: add a task", title: "Take a number (N)", onClick: () => write(),
+      no: "Take a number",
+      label: "Take a number: add a task",
+      title: "Take a number (N)",
+      onClick: () => write(),
     });
     return items;
   }, [actions, cls, line, plan, write]);
 
-  const main = useMemo(() => (now ? { key: now.key, cls: now.c, no: label(now), text: now.text } : { key: "none", cls: "N" }), [now]);
+  const main = useMemo(
+    () => (now ? { key: now.key, cls: now.c, no: label(now), text: now.text } : { key: "none", cls: "N" }),
+    [now],
+  );
   const room = plan.long - bands.reduce((sum, b) => sum + b.size, 0);
   const stage = plan.row ? { width: room, height: plan.H } : { width: plan.W, height: room };
 
@@ -94,7 +123,10 @@ export default function Desk({ store, user, canJoin, onLeave }) {
     let key;
     const copy = paper.cloneNode(true);
     copy.querySelector("textarea").value = task.text;
-    flushSync(() => { key = actions.add(task); setOpen(null); });
+    flushSync(() => {
+      key = actions.add(task);
+      setOpen(null);
+    });
     const band = document.querySelector(`[data-band="${key}"]`) || document.querySelector('[data-band="more"]');
     flyToLine(copy, box, band, plan.row);
   }
@@ -104,7 +136,13 @@ export default function Desk({ store, user, canJoin, onLeave }) {
     return (
       <>
         <Opening />
-        <main className="wait N"><p role="alert">Can’t reach your tasks</p><p className="small">Check your connection, then try again.</p><button type="button" className="big" onClick={reopen}>Try again</button></main>
+        <main className="wait N">
+          <p role="alert">Can’t reach your tasks</p>
+          <p className="small">Check your connection, then try again.</p>
+          <button type="button" className="big" onClick={reopen}>
+            Try again
+          </button>
+        </main>
       </>
     );
   }
@@ -117,49 +155,125 @@ export default function Desk({ store, user, canJoin, onLeave }) {
         <header className="top">
           <h1 className="brand">JustNext</h1>
           <nav aria-label="Lists">
-            {waiting > 0 && <button type="button" className="quiet" onClick={() => setOpen("roll")}>{waiting} waiting</button>}
-            <button type="button" className="quiet" ref={spikeButton} onClick={() => setOpen("spike")}>{served.filter(servedToday).length} served</button>
-            <button type="button" className="who" aria-label={user ? "Your account" : "About this trial"} onClick={() => setOpen("account")}>
+            {waiting > 0 && (
+              <button type="button" className="quiet" onClick={() => setOpen("roll")}>
+                {waiting} waiting
+              </button>
+            )}
+            <button type="button" className="quiet" ref={spikeButton} onClick={() => setOpen("spike")}>
+              {served.filter(servedToday).length} served
+            </button>
+            <button
+              type="button"
+              className="who"
+              aria-label={user ? "Your account" : "About this trial"}
+              onClick={() => setOpen("account")}
+            >
               <span>{user ? (user.name || user.email)[0].toUpperCase() : "?"}</span>
             </button>
           </nav>
         </header>
         <div className="counter">
           {now ? (
-            <Ticket key={now.key} task={now} plan={plan} holdRef={hold} onServe={serve} onPass={pass} onEdit={() => write(now)} />
+            <Ticket
+              key={now.key}
+              task={now}
+              plan={plan}
+              holdRef={hold}
+              onServe={serve}
+              onPass={pass}
+              onEdit={() => write(now)}
+            />
           ) : (
-            <div className="sign"><p>Nobody waiting</p><p>{served.some(servedToday) ? "The line is empty. Enjoy it." : "Take a number when something comes up."}</p></div>
+            <div className="sign">
+              <p>Nobody waiting</p>
+              <p>
+                {served.some(servedToday) ? "The line is empty. Enjoy it." : "Take a number when something comes up."}
+              </p>
+            </div>
           )}
         </div>
         <div className="foot">
           {now && (
             <div className="acts">
-              <button type="button" className="big" ref={doneButton} onClick={serve}>Done<kbd>D</kbd></button>
-              <button type="button" className="big line-only" onClick={pass}>Let one pass<kbd>P</kbd></button>
+              <button type="button" className="big" ref={doneButton} onClick={serve}>
+                Done<kbd>D</kbd>
+              </button>
+              <button type="button" className="big line-only" onClick={pass}>
+                Let one pass<kbd>P</kbd>
+              </button>
             </div>
           )}
           <p className="status" role="status">
             {notice ? (
-              <><span>{notice.text}</span>{notice.undo && <button type="button" className="text" onClick={notice.undo}>Undo</button>}</>
-            ) : now && (now.passes >= 3 ? (
-              <><span>Passed over {now.passes} times. Still worth doing?</span><button type="button" className="text" onClick={() => actions.drop(now.key)}>Drop it</button></>
-            ) : <span>{whyFirst(now, calledKey === now.key)}</span>)}
+              <>
+                <span>{notice.text}</span>
+                {notice.undo && (
+                  <button type="button" className="text" onClick={notice.undo}>
+                    Undo
+                  </button>
+                )}
+              </>
+            ) : (
+              now &&
+              (now.passes >= 3 ? (
+                <>
+                  <span>Passed over {now.passes} times. Still worth doing?</span>
+                  <button type="button" className="text" onClick={() => actions.drop(now.key)}>
+                    Drop it
+                  </button>
+                </>
+              ) : (
+                <span>{whyFirst(now, calledKey === now.key)}</span>
+              ))
+            )}
           </p>
         </div>
       </main>
 
       {open?.task !== undefined && (
         <Machine
-          task={open.task} base={now && now.c !== "U" ? now.c : "W"} last={last} line={line} onClose={close} onAdd={add}
-          onEdit={(key, change) => { actions.edit(key, change); close(); }}
+          task={open.task}
+          base={now && now.c !== "U" ? now.c : "W"}
+          last={last}
+          line={line}
+          onClose={close}
+          onAdd={add}
+          onEdit={(key, change) => {
+            actions.edit(key, change);
+            close();
+          }}
         />
       )}
       {open === "roll" && (
-        <Roll line={line} onClose={close} onDrop={actions.drop} onEdit={(t) => write(t)} onCall={(key) => { actions.call(key); close(); }} />
+        <Roll
+          line={line}
+          onClose={close}
+          onDrop={actions.drop}
+          onEdit={(t) => write(t)}
+          onCall={(key) => {
+            actions.call(key);
+            close();
+          }}
+        />
       )}
       {open === "spike" && <Spike cls={cls} served={served} onClose={close} onPutBack={actions.putBack} />}
       {open === "account" && (
-        <Account cls={cls} user={user} served={served} waiting={line.length} canJoin={canJoin} onClose={close} onLeave={onLeave} onReset={(samples) => { store.reset(samples); close(); actions.dismiss(); reopen(); }} />
+        <Account
+          cls={cls}
+          user={user}
+          served={served}
+          waiting={line.length}
+          canJoin={canJoin}
+          onClose={close}
+          onLeave={onLeave}
+          onReset={(samples) => {
+            store.reset(samples);
+            close();
+            actions.dismiss();
+            reopen();
+          }}
+        />
       )}
     </>
   );

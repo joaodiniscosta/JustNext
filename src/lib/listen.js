@@ -1,7 +1,15 @@
 // Reads the day and the urgency out of what you type, in English or Portuguese.
 import { dayFromNow } from "./dates";
 
-const WEEK = ["sunday|domingo", "monday|segunda", "tuesday|terça", "wednesday|quarta", "thursday|quinta", "friday|sexta", "saturday|sábado"];
+const WEEK = [
+  "sunday|domingo",
+  "monday|segunda",
+  "tuesday|terça",
+  "wednesday|quarta",
+  "thursday|quinta",
+  "friday|sexta",
+  "saturday|sábado",
+];
 const has = (s, words) => new RegExp(`(^|[^\\p{L}])(${words})(?=$|[^\\p{L}])`, "iu").test(s);
 
 export function listen(text) {
