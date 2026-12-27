@@ -78,7 +78,7 @@ export default function Desk({ store, user, canJoin, onLeave }) {
         size,
         no: label(t),
         text: t.text,
-        label: direct ? `Call ${label(t)} now: ${t.text}` : `${label(t)}, ${t.text}. See everyone waiting`,
+        label: `${label(t)} ${t.text}. ${direct ? "Call it now" : "See everyone waiting"}`,
         onClick: () => {
           if (!direct) {
             setOpen("roll");
@@ -96,7 +96,7 @@ export default function Desk({ store, user, canJoin, onLeave }) {
         cls: `${cls} more`,
         size: plan.sizes[room - 1],
         no: `+${over}`,
-        label: `${over} more waiting. See everyone`,
+        label: `+${over} more waiting. See everyone`,
         onClick: () => setOpen("roll"),
       });
     items.push({

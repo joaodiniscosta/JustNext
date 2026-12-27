@@ -21,9 +21,11 @@ Keyboard: `D` done, `P` let one pass, `N` take a number.
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm test         # queue rules, dates, and the database rules on a real Postgres
-npm run build    # production build in ./dist
+npm run dev            # http://localhost:5173
+npm run lint           # ESLint and Prettier
+npm test               # queue rules, dates, and the database rules on a real Postgres
+npm run build          # production build in ./dist
+npm run test:browser   # the built app in a computer's browser and an iPhone's, with accessibility checks
 ```
 
 Without any configuration you can try the app with sample tasks kept in the browser. For accounts and sync, connect Supabase:
@@ -34,9 +36,9 @@ Without any configuration you can try the app with sample tasks kept in the brow
 
 ## Deploying
 
-Every push to `main` is tested, built and published to GitHub Pages. This needs, once:
+Every push to `main` goes through all of these, and is only published to GitHub Pages if they pass. This needs, once:
 
-- **Settings, Pages:** source set to *GitHub Actions*.
+- **Settings, Pages:** source set to _GitHub Actions_.
 - **Settings, Secrets and variables, Actions, Variables:** `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY`.
 
 ## Security
@@ -47,13 +49,13 @@ Every push to `main` is tested, built and published to GitHub Pages. This needs,
 
 ## Where things are
 
-| Path | What it holds |
-| --- | --- |
-| `src/lib/queue.js` | Who goes first, and how positions move |
-| `src/lib/paper.js`, `motion.js` | The cut of the ticket, tearing and flying |
-| `src/store/` | The line in Supabase or in the browser, with undo and rollback |
-| `src/ui/` | The counter, the ticket machine, the list, the spike and the door |
-| `supabase/migrations/` | Tables, ticket numbers and access rules |
+| Path                            | What it holds                                                     |
+| ------------------------------- | ----------------------------------------------------------------- |
+| `src/lib/queue.js`              | Who goes first, and how positions move                            |
+| `src/lib/paper.js`, `motion.js` | The cut of the ticket, tearing and flying                         |
+| `src/store/`                    | The line in Supabase or in the browser, with undo and rollback    |
+| `src/ui/`                       | The counter, the ticket machine, the list, the spike and the door |
+| `supabase/migrations/`          | Tables, ticket numbers and access rules                           |
 
 Built with React, Vite and Supabase. Type: Sofia Sans by Lettersoup, under the SIL Open Font License.
 

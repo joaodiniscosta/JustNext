@@ -14,12 +14,7 @@ function Pile({ list, onPutBack }) {
         <li key={t.key} className={t.c} style={{ "--r": lean(t) }}>
           <span className={`n${label(t).length > 4 ? " is-long" : ""}`}>{label(t)}</span>
           <span className="t">{t.text}</span>
-          <button
-            type="button"
-            className="text"
-            aria-label={`Put ${label(t)} back in line`}
-            onClick={() => onPutBack(t.key)}
-          >
+          <button type="button" className="text" aria-label={`Put back ${label(t)}`} onClick={() => onPutBack(t.key)}>
             Put back
           </button>
         </li>

@@ -6,3 +6,5 @@ dist/
 .streamlit/
 .vscode/
 .DS_Store
+playwright-report/
+test-results/

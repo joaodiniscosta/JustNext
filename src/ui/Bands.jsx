@@ -119,7 +119,7 @@ export default function Bands({ plan, main, items, label }) {
 
   const all = [...gone.filter((g) => !bands.some((b) => b.key === g.key)).map((g) => ({ ...g, left: true })), ...bands];
   return (
-    <div ref={root} className={`line ${main.cls}${plan.row ? " is-row" : ""}`} role="group" aria-label={label}>
+    <section ref={root} className={`line ${main.cls}${plan.row ? " is-row" : ""}`} aria-label={label}>
       {all.map((b) => {
         const still = b.now || b.left;
         return (
@@ -136,12 +136,11 @@ export default function Bands({ plan, main, items, label }) {
             onClick={still ? undefined : b.onClick}
           >
             <span className="lab">
-              {b.no && <b>{b.no}</b>}
-              {b.text && (b.ink ?? b.size) >= 30 && <span>{b.text}</span>}
+              {b.no && <b>{b.no}</b>} {b.text && (b.ink ?? b.size) >= 30 && <span>{b.text}</span>}
             </span>
           </button>
         );
       })}
-    </div>
+    </section>
   );
 }
